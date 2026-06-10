@@ -1,0 +1,152 @@
+# Quiz di Verifica: Fondamenti di React & Vite 
+## Sezione 1: Vite & L'Ambiente di Sviluppo
+
+### Domanda 1
+
+Che cos'è **Vite** e per quale motivo lo si usa al posto di strumenti più vecchi (come Create React App) per creare un'applicazione React? Spiega brevemente come si avvia un nuovo progetto e come si lancia in esecuzione locale.
+
+___Risposta 1
+
+Vite è un tool moderno e molto veloce per creare ed avviare progetti frontend.
+Per avviare il progetto, si deve aprire un terminare sulla cartella desiderata ed inserire il comando "npm create vite@latest", partirà una piccola schermata di configurazione del progetto dove si potrà scegliere:
+- il nome del progetto;
+- il framework desiderato per il progetto (Vue.js, React, etc);
+- la tecnologia frontend scelta per l'implementazione del progetto (JavaScript, TypeScript, etc.)
+- come ultimo comando c'è l'avvio della costruzione di Vite sulla base delle precedenti scelte.
+
+Per runnare (avviare) Vite si utilizza il comando (da terminale nella nuova cartella creata grazie al primo comando descritto sopra) "npm run dev" e con click sx + ctrl si aprirà una schermata browser che mostrerà la pagina inziale standard di Vite.
+
+Siamo ora liberi di cominciare a lavorare al progetto o di installare altre dipendenze prima di cominciare.
+
+
+---
+
+### Domanda 2
+
+Quando crei un progetto React con Vite, noti che i file hanno l'estensione `.jsx` anziché `.js`. Che cos'è **JSX** e qual è il suo scopo principale all'interno di React?
+
+___Risposta 2
+
+Quando utilizziamo React, per poterlo manipolare e scrivere, utilizziamo files con estensione differente rispetto a JavaScript, ovvero JSX.
+React, infatti, utilizza una sintassi particolare che si potrebbe descrivere come un mix tra HTML & JavaScript, per essere ancora più specifico: JSX è una sintassi che permette di scrivere HTML all'interno di JavaScript.
+Questo facilità la manipolazione del DOM rispetto alle vie più convenzionali.
+
+---
+
+## Sezione 2: Architettura e Filosofia di React
+
+### Domanda 3
+
+Per quale motivo un'azienda o uno sviluppatore dovrebbe scegliere di usare **React** per costruire un'applicazione web rispetto al classico sviluppo con HTML, CSS e JavaScript nativo? Qual è il vantaggio principale della filosofia "a componenti"?
+
+___Risposta 3
+
+Come parzialmente anticipato nelle risposte precedenti, React consente di lavorare fin da subito ed in modo potente e preciso.
+Inoltre, la modularità di React è un concetto fondamentale: infatti, ogni elemento del browser (Una section, un form, una card, un footer, una navbar, un div, etc) può diventare un componente singolo, isolato che possiamo richiamare e riutilizzare quando e dove vogliamo all'interno della nostra app (questi pezzi, vengono definiti "Componenti")
+Questa modularità, assieme alla sintassi fornita da jsx ed al fatto che sia una Single-Page Application (infatti si monteranno/smonteranno i componenti ma non si ricaricherà mai il browser) sono il vero core di React.
+
+
+---
+
+### Domanda 4
+
+Cosa sono le **Props** in React e come vengono utilizzate per far comunicare due componenti tra loro? Specifica in quale direzione viaggiano i dati (es. da padre a figlio o viceversa).
+
+___Risposta 4
+
+Le props sono dati che un componente può passare/inoltrare ad un altro componente.
+Sono il collegamento che permette all'intera app (che abbiamo detto essere formata da diversi componenti staccati, singoli, isolati) di poter comunicare e variare il proprio aspetto, forma, dati mostrati sulla base degli input dell'utente.
+Generalmente il flusso è uniderezionale, ovvero un componente "padre", passerà il dato ad un componente "figlio" (che quindi, in qualche modo, sarà "avvolto/racchiuso" dal componente padre)
+Talvolta il flusso si può invertire (padre > figlio) passando una funzione come prop (chiamata anche "callback")
+
+
+---
+
+## Sezione 3: State Management & Hooks Base
+
+### Domanda 5
+
+A cosa serve l'Hook **`useState`**? Spiega la differenza cruciale tra il variare una normale variabile JavaScript (es. `let count = 0; count++`) e l'utilizzare la funzione di update dello stato di React.
+
+___Risposta 5
+
+Piccola spiegazione sugli Hooks: in React si definiscono come "ganci" (appunto) che agganciano un componente funzionale alle funzionalità di React e gli permettono dunque di avere stati, gestire effetti e accedere al context.
+Lo useState è un hook di React che serve proprio per la gestione dello stato di un determinato componente.
+
+La differenza con JS risiede nel fatto che lo useState in React può aggiornare e renderizzare autonomamente l'interfaccia utente, mostrando dati e valori oltre che aggiornando il componente.
+
+
+---
+
+### Domanda 6
+
+Descrivi l'Hook **`useEffect`**. A cosa serve e in quali occasioni viene utilizzato? Spiega inoltre l'importanza del "vettore delle dipendenze" (dependency array) inserendo un esempio di cosa succede se lo lasci vuoto `[]`.
+
+___Risposta 6
+
+Lo useEffect è un altro dei React Hooks e serve per la gestione degli effetti, ovvero: Serve per la gestione di operazioni esterne al semplice render (gestito da useState) come per esempio chiamate API, timer, logiche che dovrebbero partire quando un componente si monta o cambia il suo stato, etc.
+Semplificando tantissimo, potremmo affermare che useEffect si utilizza quando abbiamo operazioni parallele delle quali dobbiamo attendere un risultato da mostrare all'utente senza bloccarne l'esperienza.
+
+Il "Dependency array" è il nostro punto all'interno del codice dove possiamo specificare a React quando useEffect dovrà triggherarsi/attivarsi.
+Se viene lasciato vuoto [], di default, React lo eseguirà una ed una sola volta al suo montaggio.
+
+
+---
+
+## Sezione 4: Rotte, API e Comunicazione Dati
+
+### Domanda 7
+
+Che cos'è **Axios** e perché lo si integra in un'applicazione React? In quale momento del ciclo di vita di un componente (o in combinazione con quale Hook) viene solitamente inserita una chiamata API per mostrare i dati all'avvio della pagina?
+
+___Risposta 7
+
+Axios è una libreria esterna (installabile tramite package npm) che consente di fare richieste HTTP con i classici metodi GET, POST, PUT, DELETE in un modo veloce e semplice.
+Generalmente, viene utilizzato in combinazione con useEffect perché, come detto sopra, useEffect è particolarmente indicato per gestire l'asincronia di alcune operazioni (specialmente quelle esterne) come le chiamate API.
+
+
+---
+
+### Domanda 8
+
+A cosa serve la libreria **React Router**? Spiega il concetto di Single Page Application (SPA) e come React Router permetta all'utente di navigare tra diverse "pagine" senza ricaricare il browser.
+
+___Risposta 8
+
+E' una libreria installabile tramite package npm e serve per tracciare le rotte all'interno della nostra applicazione e quindi avere "pagine" da poter scorrere.
+Nella risposta 3 avevo gia accennato le Single-Page Application:
+Semplicemente, React monta o smonta i componenti desiderati/pensati in fase di sviluppo senza ogni volta dover caricare/ricaricare il browser ogni volta; la pagina mostra sempre solo il contenuto che in quel momento è mostrato.
+Perciò, per dare all'utente modo di poter scorrere tra pagine di un'applicazione, si utilizza React Router che fornisce a questo la sensazione di scorre tra piu pagine quando, nella realtà del codice, è solo una (appunto: Single-Page Application)
+
+
+---
+
+## Sezione 5: Gestione dello Stato Avanzata
+
+### Domanda 9
+
+Cosa si intende con il termine **"Props Drilling"**? Spiega perché può diventare un problema nei progetti che crescono di dimensione e descrivi brevemente lo scenario in cui si verifica.
+
+___Risposta 9
+
+E' una problematica risaputa nel mondo dev: quando dobbiamo passare props da un livello ad un sottolivello molto inferiore, si rischia questo "Props Drilling".
+Se avessimo, ipoteticamente, migliaia di componenti che devono "passarsi" una o più props tra loro (come una catena di parentele continua, padre > figlio) sarebbe difficile districarsi nel codice.
+Fino a che si tratta di un paio di props, il problema potrebbe anche essere lieve ma, quando cominciano ad essere di più, inizia a diventare tedioso.
+
+
+---
+
+### Domanda 10
+
+Che cos'è **Zustand** e in che modo risolve il problema del *Props Drilling* accennato nella domanda precedente? Qual è il suo vantaggio principale in termini di semplicità rispetto ad altri sistemi di stato globale?
+
+___Risposta 10
+
+Zustand è una libreria installabile sempre tramite un package npm che serve per gestire lo stato globale di React.
+Risolve il problema del Prop Drilling perché crea un'unica "location" dove condivide i dati con i componenti senza dover più passare per le props.
+Oltre a questo, ha una sintassi molto veloce e semplice.
+
+
+---
+
+Forma.Temp_Davide Braghi
